@@ -45,5 +45,5 @@ Tragen Sie Ihre Stromkosten oder Ihre Ausgaben für Lebensmittel von sechs Monat
 ## Hat nicht geklappt?
 
 - **Das Diagramm ist leer oder zeigt nur eine Säule:** Sie hatten vorher eine leere Zelle angeklickt. Löschen Sie das Diagramm, markieren Sie die ganze Tabelle mit Überschriften und versuchen Sie es noch einmal.
-- **Statt Monaten stehen unten Zahlen wie 1, 2, 3:** Die erste Spalte enthält Zahlen, zum Beispiel Jahreszahlen. Excel hält sie für Beträge. Schreiben Sie die Monate als Wörter oder setzen Sie vor eine Jahreszahl ein Hochkomma, zum Beispiel **'2025**.
+- **Statt Monaten stehen unten Zahlen wie 1, 2, 3:** Die erste Spalte enthält Zahlen, zum Beispiel Jahreszahlen. Excel hält sie für Beträge. Schreiben Sie die Monate als Wörter oder setzen Sie vor eine Jahreszahl ein Hochkomma, zum Beispiel **`'2025`**.
 - **Das Diagramm verdeckt meine Tabelle:** Ziehen Sie es am Rand an eine freie Stelle, wie oben beschrieben.

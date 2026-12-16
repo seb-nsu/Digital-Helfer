@@ -61,7 +61,7 @@ export const THEMEN: Thema[] = [
     icon: 'file-text',
     kurs: {
       titel: 'Excel Schritt für Schritt',
-      text: 'Sie möchten Excel richtig lernen? Der Kurs führt Sie in drei Etappen durch alle Excel-Anleitungen, in der passenden Reihenfolge.',
+      text: 'Sie möchten Excel richtig lernen? Der Kurs führt Sie Schritt für Schritt durch alle Excel-Anleitungen, von den Grundlagen bis zu Aufgaben im Büro.',
       pfad: 'excel-kurs/',
     },
   },

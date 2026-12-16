@@ -121,6 +121,15 @@ kbd {
   white-space: nowrap;
 }
 
+/* Excel-Formeln zum Abtippen: gerade Anführungszeichen bleiben erhalten, lange Formeln dürfen umbrechen. */
+.inhalt code {
+  padding: 0.05em 0.3em;
+  border-radius: 0.25em;
+  background: var(--flaeche);
+  font-size: 1em;
+  overflow-wrap: anywhere;
+}
+
 .icon {
   width: 1.4em;
   height: 1.4em;
