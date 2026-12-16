@@ -2,7 +2,7 @@
 titel: Wie drucke ich eine Tabelle auf eine Seite?
 thema: office
 gruppe: Excel
-nummer: 9
+nummer: 14
 niveau: Fortgeschritten
 dauer: 6
 darum: Beim Drucken zerschneidet Excel breite Tabellen manchmal auf mehrere Blätter. Mit einer Einstellung passt alles auf eine Seite.

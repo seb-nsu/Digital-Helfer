@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import LektionsListe from '../components/LektionsListe.astro';
+import { minuten, url } from '../lib';
+
+/**
+ * Kursseite „Excel Schritt für Schritt“: dieselben Anleitungen wie im Thema „Word und Excel“,
+ * aber in Etappen für je einen Übungstag. Neue Excel-Anleitungen hier in die passende Etappe eintragen.
+ */
+const ETAPPEN = [
+  {
+    titel: 'Excel kennenlernen',
+    text: 'Sie öffnen Excel, tragen etwas ein und legen Ihre erste Liste an.',
+    ids: ['office/was-ist-excel', 'office/excel-liste', 'office/excel-liste-aendern'],
+  },
+  {
+    titel: 'Excel rechnen lassen',
+    text: 'Sie zählen Zahlen zusammen, rechnen eine ganze Spalte auf einmal und rechnen mit Prozent.',
+    ids: ['office/excel-rechnen', 'office/excel-spalte-rechnen', 'office/excel-prozent'],
+  },
+  {
+    titel: 'Übersicht behalten',
+    text: 'Sie machen Ihre Tabelle schön, finden Einträge in langen Listen, zeichnen ein Diagramm und drucken alles aus.',
+    ids: ['office/excel-uebersichtlich', 'office/excel-filtern', 'office/excel-diagramm', 'office/excel-drucken'],
+  },
+];
+
+const alle = await getCollection('lektionen');
+const etappen = ETAPPEN.map((e) => {
+  const lektionen = e.ids.map((id) => {
+    const l = alle.find((x) => x.id === id);
+    // Ein Tippfehler in der Liste soll beim Bauen auffallen, nicht erst auf der Seite.
+    if (!l) throw new Error(`Excel-Kurs: Anleitung ${id} gibt es nicht`);
+    return l;
+  });
+  return { ...e, lektionen, dauer: lektionen.reduce((s, l) => s + l.data.dauer, 0) };
+});
+---
+
+<Base
+  titel="Excel Schritt für Schritt"
+  beschreibung="Ein Kurs in drei Etappen: alle Excel-Anleitungen in der passenden Reihenfolge."
+  krumen={[{ titel: 'Word und Excel', href: url('office/') }, { titel: 'Excel Schritt für Schritt' }]}
+  zurueck={{ href: url('office/'), titel: 'Word und Excel' }}
+>
+  <div data-pagefind-body>
+    <h1>Excel Schritt für Schritt</h1>
+    <p class="einleitung">
+      Hier lernen Sie Excel von Anfang an. Der Kurs hat drei Etappen. Nehmen Sie sich für jede Etappe einen eigenen Tag Zeit.
+    </p>
+
+    <div class="kasten kasten--darum">
+      <h2>So gehen Sie vor</h2>
+      <ol>
+        <li>Fangen Sie oben an und lesen Sie eine Anleitung nach der anderen.</li>
+        <li>Machen Sie am Ende jeder Anleitung die Übung unter „Jetzt Sie!“. Erst durch das Üben bleibt es im Kopf.</li>
+        <li>Was Sie geschafft haben, bekommt in der Liste ein grünes Häkchen.</li>
+        <li>Etwas klappt nicht? Lesen Sie in der Anleitung unter „Hat nicht geklappt?“ nach.</li>
+      </ol>
+    </div>
+
+    {
+      etappen.map((e, i) => (
+        <section aria-labelledby={`etappe-${i + 1}`}>
+          <h2 id={`etappe-${i + 1}`}>
+            Etappe {i + 1}: {e.titel}
+          </h2>
+          <p>
+            {e.text} Dauer zusammen: {minuten(e.dauer)}.
+          </p>
+          <LektionsListe lektionen={e.lektionen} />
+        </section>
+      ))
+    }
+  </div>
+</Base>

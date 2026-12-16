@@ -38,6 +38,8 @@ export interface Thema {
   icon: string;
   /** false: erscheint nicht als Kachel auf der Startseite (z. B. der Problemlöser, der einen eigenen Bereich hat) */
   kachel?: boolean;
+  /** Optionaler Kurs zum Thema: ein Kasten oben auf der Themenseite verlinkt ihn. */
+  kurs?: { titel: string; text: string; pfad: string };
 }
 
 /** Reihenfolge = Reihenfolge der Kacheln auf der Startseite (höchstens 9 Kacheln, drei Reihen zu je drei). */
@@ -57,6 +59,11 @@ export const THEMEN: Thema[] = [
     einleitung:
       'Mit Word schreiben Sie Briefe und andere Texte. Mit Excel legen Sie Listen und Tabellen an, und Excel rechnet für Sie.',
     icon: 'file-text',
+    kurs: {
+      titel: 'Excel Schritt für Schritt',
+      text: 'Sie möchten Excel richtig lernen? Der Kurs führt Sie in drei Etappen durch alle Excel-Anleitungen, in der passenden Reihenfolge.',
+      pfad: 'excel-kurs/',
+    },
   },
   {
     id: 'internet',

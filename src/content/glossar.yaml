@@ -165,3 +165,12 @@
 - id: smart-tv
   wort: Smart-TV
   erklaerung: Ein Fernseher, der mit dem Internet verbunden ist. Darauf laufen Apps, zum Beispiel die Mediathek von ARD und ZDF.
+- id: ausfuellkaestchen
+  wort: Ausfüllkästchen
+  erklaerung: Das kleine Quadrat unten rechts an der ausgewählten Zelle in Excel. Ziehen Sie daran, setzt Excel Monate, Zahlen oder eine Rechnung in den Zellen darunter fort.
+- id: filter
+  wort: Filter
+  erklaerung: Ein Werkzeug in Excel, das nur die Zeilen zeigt, die Sie gerade brauchen, zum Beispiel alle Ausgaben für Lebensmittel. Die anderen Zeilen sind nur versteckt, nicht gelöscht.
+- id: diagramm
+  wort: Diagramm
+  erklaerung: Ein Bild aus Zahlen, zum Beispiel Säulen oder ein Kreis. Daran sehen Sie auf einen Blick, welcher Wert groß und welcher klein ist.

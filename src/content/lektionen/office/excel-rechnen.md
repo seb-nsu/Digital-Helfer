@@ -2,7 +2,7 @@
 titel: Wie lasse ich Excel rechnen?
 thema: office
 gruppe: Excel
-nummer: 7
+nummer: 8
 dauer: 10
 darum: Excel kann Zahlen zusammenzählen, zum Beispiel Ihre Ausgaben im Monat. Ändern Sie eine Zahl, rechnet Excel das Ergebnis sofort neu.
 brauchen:
