@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import LektionsListe from '../../components/LektionsListe.astro';
 import { THEMEN } from '../../config';
 import { abschnitteFuerThema } from '../../abschnitte';
+import { url } from '../../lib';
 
 export function getStaticPaths() {
   return THEMEN.map((thema) => ({ params: { thema: thema.id }, props: { thema } }));
@@ -17,6 +18,19 @@ const abschnitte = await abschnitteFuerThema(thema.id);
   <div data-pagefind-body>
     <h1>{thema.titel}</h1>
     <p class="einleitung">{thema.einleitung}</p>
+    {
+      thema.kurs && (
+        <div class="kasten kasten--darum">
+          <h2>{thema.kurs.titel}</h2>
+          <p>{thema.kurs.text}</p>
+          <p>
+            <a class="knopf knopf--voll" href={url(thema.kurs.pfad)}>
+              Zum Kurs „{thema.kurs.titel}“
+            </a>
+          </p>
+        </div>
+      )
+    }
     {
       abschnitte.map((a) => (
         <>

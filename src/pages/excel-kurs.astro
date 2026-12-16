@@ -1,0 +1,147 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import LektionsListe from '../components/LektionsListe.astro';
+import { minuten, url } from '../lib';
+
+/**
+ * Kursseite „Excel Schritt für Schritt“: dieselben Anleitungen wie im Thema „Word und Excel“,
+ * aber in Etappen für je einen Übungstag. Neue Excel-Anleitungen hier in die passende Etappe eintragen.
+ */
+const ETAPPEN = [
+  {
+    teil: 1,
+    titel: 'Excel kennenlernen',
+    text: 'Sie öffnen Excel, tragen etwas ein und legen Ihre erste Liste an.',
+    ids: ['office/was-ist-excel', 'office/excel-liste', 'office/excel-liste-aendern'],
+  },
+  {
+    teil: 1,
+    titel: 'Excel rechnen lassen',
+    text: 'Sie zählen Zahlen zusammen, rechnen eine ganze Spalte auf einmal und rechnen mit Prozent.',
+    ids: ['office/excel-rechnen', 'office/excel-spalte-rechnen', 'office/excel-prozent'],
+  },
+  {
+    teil: 1,
+    titel: 'Übersicht behalten',
+    text: 'Sie machen Ihre Tabelle schön, finden Einträge in langen Listen, zeichnen ein Diagramm und drucken alles aus.',
+    ids: ['office/excel-uebersichtlich', 'office/excel-filtern', 'office/excel-diagramm', 'office/excel-drucken'],
+  },
+  {
+    teil: 2,
+    titel: 'Sicher mit langen Listen arbeiten',
+    text: 'Sie bewegen sich schnell in großen Listen, geben Nummern richtig ein, legen Auswahllisten an und drucken lange Listen.',
+    ids: ['office/excel-schnell-bewegen', 'office/excel-lange-nummern', 'office/excel-auswahlliste', 'office/excel-drucktitel-pdf'],
+  },
+  {
+    teil: 2,
+    titel: 'Rechnen und auswerten',
+    text: 'Sie rechnen mit festen Werten, runden auf Cent, zählen nach Art, rechnen mit Fristen und lassen Excel wichtige Zahlen färben. Zum Schluss, wenn Sie möchten: die Pivot-Tabelle.',
+    ids: [
+      'office/excel-bezuege-runden',
+      'office/excel-zaehlen-summen',
+      'office/excel-datum-fristen',
+      'office/excel-automatisch-markieren',
+      'office/excel-pivot',
+    ],
+  },
+  {
+    teil: 2,
+    titel: 'Listen verbinden und weitergeben',
+    text: 'Sie finden doppelte und fehlende Einträge, verbinden zwei Listen, öffnen CSV-Dateien und geben Dateien sicher weiter.',
+    ids: ['office/excel-doppelte-finden', 'office/excel-sverweis', 'office/excel-csv', 'office/excel-sicher-weitergeben'],
+  },
+];
+
+const TEILE = [
+  { nr: 1, titel: 'Teil 1: Die Grundlagen', text: 'Für alle, die Excel neu lernen. Die Beispiele kommen aus dem Haushalt.' },
+  {
+    nr: 2,
+    titel: 'Teil 2: Excel im Büro',
+    text: 'Für alle, die Excel bei der Arbeit nutzen. Jede Anleitung übt mit einem Beispiel aus dem Haushalt und zeigt in einem Kasten, wofür Sie es im Büro brauchen.',
+  },
+];
+
+const alle = await getCollection('lektionen');
+const etappen = ETAPPEN.map((e) => {
+  const lektionen = e.ids.map((id) => {
+    const l = alle.find((x) => x.id === id);
+    // Ein Tippfehler in der Liste soll beim Bauen auffallen, nicht erst auf der Seite.
+    if (!l) throw new Error(`Excel-Kurs: Anleitung ${id} gibt es nicht`);
+    return l;
+  });
+  return { ...e, lektionen, dauer: lektionen.reduce((s, l) => s + l.data.dauer, 0) };
+});
+// Fortlaufende Nummer der Etappe über beide Teile hinweg
+const nummer = (e: (typeof etappen)[number]) => etappen.indexOf(e) + 1;
+---
+
+<Base
+  titel="Excel Schritt für Schritt"
+  beschreibung="Ein Kurs in sechs Etappen: alle Excel-Anleitungen in der passenden Reihenfolge, von den Grundlagen bis zu Aufgaben im Büro."
+  krumen={[{ titel: 'Word und Excel', href: url('office/') }, { titel: 'Excel Schritt für Schritt' }]}
+  zurueck={{ href: url('office/'), titel: 'Word und Excel' }}
+>
+  <div data-pagefind-body>
+    <h1>Excel Schritt für Schritt</h1>
+    <p class="einleitung">
+      Hier lernen Sie Excel von Anfang an. Der Kurs hat zwei Teile mit zusammen sechs Etappen. Nehmen Sie sich für jede Etappe einen eigenen
+      Tag Zeit. Kennen Sie die Grundlagen schon, fangen Sie mit Teil 2 an.
+    </p>
+
+    <div class="kasten kasten--darum">
+      <h2>So gehen Sie vor</h2>
+      <ol>
+        <li>Fangen Sie oben an und lesen Sie eine Anleitung nach der anderen.</li>
+        <li>Machen Sie am Ende jeder Anleitung die Übung unter „Jetzt Sie!“. Erst durch das Üben bleibt es im Kopf.</li>
+        <li>Was Sie geschafft haben, bekommt in der Liste ein grünes Häkchen.</li>
+        <li>Etwas klappt nicht? Lesen Sie in der Anleitung unter „Hat nicht geklappt?“ nach.</li>
+        <li>
+          Steht in einer Zelle ein Fehler wie <strong>#WERT!</strong>? Dann hilft
+          <a href={url('probleme/excel-fehler/')}>„Excel zeigt einen Fehler statt einer Zahl“</a>.
+        </li>
+        <li>
+          Zum Nachschlagen neben dem Computer gibt es den <a href={url('excel-spickzettel/')}>Excel-Spickzettel zum Ausdrucken</a>.
+        </li>
+      </ol>
+    </div>
+
+    <div class="kasten">
+      <h2>Übungsdateien</h2>
+      <p>
+        Zum Üben gibt es eine fertige Excel-Mappe. Jedes Blatt passt zu einer oder mehreren Anleitungen, unten auf dem Blatt steht die
+        Aufgabe. Alle Namen und Nummern darin sind erfunden.
+      </p>
+      <ul>
+        <li><a href={url('downloads/excel-uebung.xlsx')} download>Übungsmappe herunterladen</a></li>
+        <li><a href={url('downloads/excel-loesung.xlsx')} download>Musterlösung herunterladen</a> (die Lösungen sind grün)</li>
+        <li>
+          <a href={url('downloads/excel-uebung-umsaetze.csv')} download>Beispiel-Umsätze als CSV-Datei</a> für die Anleitung
+          „Wie öffne ich eine CSV-Datei richtig in Excel?“
+        </li>
+      </ul>
+    </div>
+
+    {
+      TEILE.map((t) => (
+        <section aria-labelledby={`teil-${t.nr}`}>
+          <h2 id={`teil-${t.nr}`}>{t.titel}</h2>
+          <p>{t.text}</p>
+          {etappen
+            .filter((e) => e.teil === t.nr)
+            .map((e) => (
+              <section aria-labelledby={`etappe-${nummer(e)}`}>
+                <h3 id={`etappe-${nummer(e)}`}>
+                  Etappe {nummer(e)}: {e.titel}
+                </h3>
+                <p>
+                  {e.text} Dauer zusammen: {minuten(e.dauer)}.
+                </p>
+                <LektionsListe lektionen={e.lektionen} />
+              </section>
+            ))}
+        </section>
+      ))
+    }
+  </div>
+</Base>

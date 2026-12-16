@@ -1,0 +1,241 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib';
+
+/** Spickzettel „Excel im Büro“: passt ausgedruckt auf eine A4-Seite. Neue Zeilen nur, wenn eine andere dafür wegfällt. */
+const TASTEN: { tasten: string[]; was: string }[] = [
+  { tasten: ['Strg', '↓'], was: 'Ans Ende der Spalte springen (mit ↑ → ← in die anderen Richtungen)' },
+  { tasten: ['Strg', 'Umschalt', '↓'], was: 'Bis zum Ende der Spalte markieren' },
+  { tasten: ['Strg', 'Pos1'], was: 'Ganz nach oben links, zu A1' },
+  { tasten: ['Strg', 'A'], was: 'Die ganze Liste markieren' },
+  { tasten: ['Strg', 'Z'], was: 'Rückgängig' },
+  { tasten: ['Strg', '.'], was: 'Heutiges Datum fest eintragen' },
+  { tasten: ['F4'], was: 'In einer Formel: Dollarzeichen setzen, die Zelle bleibt fest' },
+  { tasten: ['Strg', 'P'], was: 'Drucken und Vorschau' },
+];
+
+const FUNKTIONEN: { formel: string; was: string }[] = [
+  { formel: '=SUMME(B2:B50)', was: 'Zählt alle Zahlen zusammen' },
+  { formel: '=MITTELWERT(B2:B50)', was: 'Durchschnitt' },
+  { formel: '=RUNDEN(B2*19%;2)', was: 'Auf Cent runden' },
+  { formel: '=ZÄHLENWENN(C2:C50;"offen")', was: 'Wie oft steht dort „offen“?' },
+  { formel: '=SUMMEWENN(C2:C50;"Auto";D2:D50)', was: 'Summe nur für eine Art' },
+  { formel: '=WENN(B2>100;"zu hoch";"ok")', was: 'Wenn … dann … sonst' },
+  { formel: '=HEUTE()', was: 'Heutiges Datum, ändert sich jeden Tag' },
+  { formel: '=EDATUM(B2;3)', was: 'Datum plus 3 Monate' },
+  { formel: '=SVERWEIS(A2;Liste!A:B;2;FALSCH)', was: 'Wert aus einer anderen Liste holen' },
+  { formel: '=XVERWEIS(A2;Liste!A:A;Liste!B:B;"fehlt")', was: 'Dasselbe, einfacher (Microsoft 365)' },
+];
+
+const FEHLER: { code: string; was: string }[] = [
+  { code: '#####', was: 'Spalte zu schmal: Doppelklick auf die Linie neben dem Buchstaben' },
+  { code: '#WERT!', was: 'Die Formel rechnet mit einem Wort oder Euro-Zeichen' },
+  { code: '#DIV/0!', was: 'Geteilt durch null oder eine leere Zelle' },
+  { code: '#NAME?', was: 'Funktion falsch geschrieben' },
+  { code: '#NV', was: 'Verweis hat nichts gefunden (Leerzeichen? Text statt Zahl?)' },
+  { code: '#BEZUG!', was: 'Die Formel zeigt auf eine gelöschte Zelle' },
+];
+---
+
+<Base
+  titel="Excel-Spickzettel zum Ausdrucken"
+  beschreibung="Eine Seite für neben den Computer: Tasten, die wichtigsten Formeln und Fehlermeldungen in Excel."
+  krumen={[{ titel: 'Excel Schritt für Schritt', href: url('excel-kurs/') }, { titel: 'Excel-Spickzettel' }]}
+  zurueck={{ href: url('excel-kurs/'), titel: 'Excel Schritt für Schritt' }}
+>
+  <div class="xsz" data-pagefind-body>
+    <h1>Excel-Spickzettel</h1>
+    <p class="einleitung xsz__bildschirm">
+      Drucken Sie diese Seite aus und legen Sie sie neben den Computer. Hier steht das Wichtigste aus dem Kurs „Excel Schritt für Schritt“.
+    </p>
+    <p class="xsz__bildschirm">
+      <button type="button" class="knopf knopf--voll knopf--gross" data-drucken>
+        <Icon name="printer" />
+        Spickzettel ausdrucken
+      </button>
+    </p>
+
+    <section class="xsz__teil" aria-labelledby="xsz-tasten">
+      <h2 id="xsz-tasten"><Icon name="monitor" /> Tasten</h2>
+      <table class="xsz__tabelle">
+        <thead>
+          <tr><th scope="col">Tasten</th><th scope="col">Was passiert</th></tr>
+        </thead>
+        <tbody>
+          {
+            TASTEN.map((t) => (
+              <tr>
+                <td class="xsz__links">
+                  {t.tasten.map((k, i) => (
+                    <>
+                      {i > 0 && ' + '}
+                      <kbd>{k}</kbd>
+                    </>
+                  ))}
+                </td>
+                <td>{t.was}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section class="xsz__teil" aria-labelledby="xsz-formeln">
+      <h2 id="xsz-formeln"><Icon name="sheet" /> Formeln</h2>
+      <p class="xsz__klein">Jede Formel beginnt mit =. Teile werden mit Semikolon ; getrennt, Wörter stehen in "Anführungszeichen".</p>
+      <table class="xsz__tabelle">
+        <thead>
+          <tr><th scope="col">Formel</th><th scope="col">Was sie tut</th></tr>
+        </thead>
+        <tbody>
+          {
+            FUNKTIONEN.map((f) => (
+              <tr>
+                <td class="xsz__links"><code>{f.formel}</code></td>
+                <td>{f.was}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <section class="xsz__teil xsz__fehler" aria-labelledby="xsz-fehler">
+      <h2 id="xsz-fehler"><Icon name="triangle-alert" /> Fehler in der Zelle</h2>
+      <table class="xsz__tabelle">
+        <tbody>
+          {
+            FEHLER.map((f) => (
+              <tr>
+                <td class="xsz__links"><strong>{f.code}</strong></td>
+                <td>{f.was}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+
+    <p class="xsz__schluss">Etwas schiefgegangen? Strg + Z macht es rückgängig.</p>
+  </div>
+</Base>
+
+<script>
+  document.querySelector('[data-drucken]')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  .xsz {
+    max-width: var(--inhalt-breite);
+  }
+  .xsz__teil {
+    margin: 0 0 1.5rem;
+    padding: 1.1rem 1.4rem;
+    border: 2px solid var(--rand);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+  }
+  .xsz__teil h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+  }
+  .xsz__fehler {
+    border: 3px solid var(--warnung);
+    background: var(--warnung-hell);
+  }
+  .xsz__klein {
+    margin: 0 0 0.5rem;
+    color: var(--text-leise);
+  }
+  .xsz__tabelle {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .xsz__tabelle th {
+    text-align: left;
+    padding: 0.3rem 0.75rem 0.3rem 0;
+    border-bottom: 2px solid var(--rand);
+  }
+  .xsz__tabelle td {
+    padding: 0.45rem 0.75rem 0.45rem 0;
+    border-bottom: 1px solid var(--rand);
+    vertical-align: top;
+  }
+  .xsz__links {
+    white-space: nowrap;
+  }
+  .xsz__tabelle code {
+    font-size: 0.95em;
+  }
+  .xsz__schluss {
+    font-weight: 700;
+  }
+
+  /* Auf dem Handy: Spalten untereinander. */
+  @media (max-width: 40rem) {
+    .xsz__tabelle thead {
+      display: none;
+    }
+    .xsz__tabelle tr,
+    .xsz__tabelle td {
+      display: block;
+    }
+    .xsz__tabelle tr {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--rand);
+    }
+    .xsz__tabelle td {
+      border: 0;
+      padding: 0;
+    }
+    .xsz__links {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      margin-bottom: 0.2rem;
+    }
+  }
+
+  /* Ausdruck: alles auf eine Seite A4. */
+  @media print {
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+    :global(main) {
+      padding-bottom: 0;
+    }
+    .xsz {
+      max-width: none;
+      font-size: 10.5pt;
+      line-height: 1.3;
+    }
+    .xsz h1 {
+      margin: 0 0 0.3rem;
+      font-size: 16pt;
+    }
+    .xsz__bildschirm {
+      display: none;
+    }
+    .xsz__teil {
+      margin-bottom: 0.6rem;
+      padding: 0.5rem 0.8rem;
+      break-inside: avoid;
+      background: #fff;
+    }
+    .xsz__teil h2 {
+      font-size: 13pt;
+      margin-bottom: 0.3rem;
+    }
+    .xsz__tabelle td {
+      padding: 0.18rem 0.6rem 0.18rem 0;
+    }
+    .xsz__schluss {
+      margin: 0;
+    }
+  }
+</style>

@@ -2,7 +2,7 @@
 titel: Wie mache ich meine Tabelle übersichtlich?
 thema: office
 gruppe: Excel
-nummer: 8
+nummer: 11
 niveau: Fortgeschritten
 dauer: 8
 darum: Breitere Spalten, fette Überschriften und Beträge mit Euro-Zeichen machen eine Tabelle viel leichter lesbar.
