@@ -36,8 +36,14 @@ const ETAPPEN = [
   {
     teil: 2,
     titel: 'Rechnen und auswerten',
-    text: 'Sie rechnen mit festen Werten, runden auf Cent, zählen nach Art, rechnen mit Fristen und lassen Excel wichtige Zahlen färben.',
-    ids: ['office/excel-bezuege-runden', 'office/excel-zaehlen-summen', 'office/excel-datum-fristen', 'office/excel-automatisch-markieren'],
+    text: 'Sie rechnen mit festen Werten, runden auf Cent, zählen nach Art, rechnen mit Fristen und lassen Excel wichtige Zahlen färben. Zum Schluss, wenn Sie möchten: die Pivot-Tabelle.',
+    ids: [
+      'office/excel-bezuege-runden',
+      'office/excel-zaehlen-summen',
+      'office/excel-datum-fristen',
+      'office/excel-automatisch-markieren',
+      'office/excel-pivot',
+    ],
   },
   {
     teil: 2,
@@ -98,6 +104,22 @@ const nummer = (e: (typeof etappen)[number]) => etappen.indexOf(e) + 1;
           Zum Nachschlagen neben dem Computer gibt es den <a href={url('excel-spickzettel/')}>Excel-Spickzettel zum Ausdrucken</a>.
         </li>
       </ol>
+    </div>
+
+    <div class="kasten">
+      <h2>Übungsdateien</h2>
+      <p>
+        Zum Üben gibt es eine fertige Excel-Mappe. Jedes Blatt passt zu einer oder mehreren Anleitungen, unten auf dem Blatt steht die
+        Aufgabe. Alle Namen und Nummern darin sind erfunden.
+      </p>
+      <ul>
+        <li><a href={url('downloads/excel-uebung.xlsx')} download>Übungsmappe herunterladen</a></li>
+        <li><a href={url('downloads/excel-loesung.xlsx')} download>Musterlösung herunterladen</a> (die Lösungen sind grün)</li>
+        <li>
+          <a href={url('downloads/excel-uebung-umsaetze.csv')} download>Beispiel-Umsätze als CSV-Datei</a> für die Anleitung
+          „Wie öffne ich eine CSV-Datei richtig in Excel?“
+        </li>
+      </ul>
     </div>
 
     {

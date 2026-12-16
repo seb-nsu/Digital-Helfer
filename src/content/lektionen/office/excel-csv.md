@@ -39,7 +39,7 @@ suchwoerter: [CSV, Export, Import, Umsätze exportieren, Online-Banking, alles i
 
 ## Jetzt Sie!
 
-Laden Sie in Ihrem Online-Banking die Umsätze des letzten Monats als CSV-Datei herunter. Öffnen Sie die Datei über **Daten** und **Aus Text/CSV**. Prüfen Sie Umlaute und Spalten und speichern Sie das Ergebnis als Excel-Datei.
+Laden Sie in Ihrem Online-Banking die Umsätze des letzten Monats als CSV-Datei herunter. Öffnen Sie die Datei über **Daten** und **Aus Text/CSV**. Prüfen Sie Umlaute und Spalten und speichern Sie das Ergebnis als Excel-Datei. Haben Sie kein Online-Banking, nehmen Sie die Beispiel-Umsätze von der Seite [„Excel Schritt für Schritt“](../../excel-kurs/).
 
 ## Hat nicht geklappt?
 
