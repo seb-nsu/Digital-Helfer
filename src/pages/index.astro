@@ -137,13 +137,12 @@ const alleIds = (await getCollection('lektionen')).map((l) => l.id);
 </Base>
 
 <script>
+  import { erledigteLesen } from '../speicher';
+
   // Fortschritt: wie viele Anleitungen sind schon abgehakt?
   const box = document.querySelector<HTMLElement>('[data-fortschritt]');
   if (box) {
-    let erledigt: string[] = [];
-    try {
-      erledigt = JSON.parse(localStorage.getItem('dh-erledigt') ?? '[]');
-    } catch {}
+    const erledigt = erledigteLesen();
     const ids: string[] = JSON.parse(box.dataset.ids ?? '[]');
     const anzahl = erledigt.filter((e) => ids.includes(e)).length;
     if (anzahl > 0) {
@@ -161,7 +160,7 @@ const alleIds = (await getCollection('lektionen')).map((l) => l.id);
   if (weiter) {
     try {
       const z = JSON.parse(localStorage.getItem('dh-zuletzt') ?? 'null');
-      const erledigt: string[] = JSON.parse(localStorage.getItem('dh-erledigt') ?? '[]');
+      const erledigt = erledigteLesen();
       const ids: string[] = JSON.parse(box?.dataset.ids ?? '[]');
       // Nur Anleitungen, die es noch gibt.
       if (z && typeof z.titel === 'string' && typeof z.href === 'string' && z.href.startsWith('/') && ids.includes(z.id)) {

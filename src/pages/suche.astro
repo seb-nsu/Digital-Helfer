@@ -6,6 +6,15 @@ import { url } from '../lib';
 <Base titel="Suchen" krumen={[{ titel: 'Suchen' }]}>
   <h1>Suchen</h1>
   <p class="einleitung">Schreiben Sie ein Wort oder eine Frage in das Feld. Die Ergebnisse erscheinen darunter.</p>
+  <p class="suche-meldung" role="status" data-suche-laedt hidden>Die Suche wird geladen. Einen Moment bitte …</p>
+  <div class="kasten suche-meldung" role="alert" data-suche-fehler hidden></div>
+  <template data-suche-fehler-text>
+    <h2>Die Suche lässt sich gerade nicht laden</h2>
+    <p data-suche-wort hidden>Ihr Suchwort ist noch da: <strong></strong></p>
+    <p>Vielleicht ist das Internet kurz weg. Versuchen Sie es noch einmal.</p>
+    <p><button type="button" class="knopf knopf--voll">Noch einmal versuchen</button></p>
+    <p>Klappt es wieder nicht? Dann schauen Sie in die <a href={url('alle/')}>Liste aller Anleitungen</a>.</p>
+  </template>
   <div class="suche" id="suche" data-pagefind-ui={url('pagefind/')}></div>
   <noscript>
     <p class="suche-ohne-js">
@@ -16,6 +25,26 @@ import { url } from '../lib';
 
 <script>
   const ziel = document.getElementById('suche');
+  const laedt = document.querySelector<HTMLElement>('[data-suche-laedt]');
+  const fehlerBox = document.querySelector<HTMLElement>('[data-suche-fehler]');
+  const suchwort = new URLSearchParams(location.search).get('q') ?? '';
+  if (laedt) laedt.hidden = false;
+
+  function fehlerZeigen() {
+    if (laedt) laedt.hidden = true;
+    const vorlage = document.querySelector<HTMLTemplateElement>('[data-suche-fehler-text]');
+    if (!fehlerBox || !vorlage) return;
+    const inhalt = vorlage.content.cloneNode(true) as DocumentFragment;
+    const wort = inhalt.querySelector<HTMLElement>('[data-suche-wort]');
+    if (wort && suchwort) {
+      wort.hidden = false;
+      wort.querySelector('strong')!.textContent = suchwort;
+    }
+    // Neu laden behält das Suchwort, denn es steht in der Adresse.
+    inhalt.querySelector('button')?.addEventListener('click', () => location.reload());
+    fehlerBox.hidden = false;
+    fehlerBox.replaceChildren(inhalt);
+  }
   const pfad = ziel?.dataset.pagefindUi ?? '/pagefind/';
 
   // Pagefind entsteht erst beim Bauen der Seite (npm run build).
@@ -26,7 +55,16 @@ import { url } from '../lib';
 
   const js = document.createElement('script');
   js.src = `${pfad}pagefind-ui.js`;
-  js.onload = () => {
+  js.onload = async () => {
+    // Die Oberfläche lädt den Index erst beim Suchen und meldet einen Fehler dabei nicht. Deshalb vorher prüfen.
+    try {
+      const antwort = await fetch(`${pfad}pagefind-entry.json`);
+      if (!antwort.ok) return fehlerZeigen();
+      await import(/* @vite-ignore */ new URL(`${pfad}pagefind.js`, location.href).href);
+    } catch {
+      return fehlerZeigen();
+    }
+    if (laedt) laedt.hidden = true;
     // @ts-expect-error: wird von pagefind-ui.js bereitgestellt
     const ui = new window.PagefindUI({
       element: '#suche',
@@ -46,11 +84,9 @@ import { url } from '../lib';
       },
     });
     document.querySelector('.pagefind-ui__search-input')?.setAttribute('aria-label', 'Suchbegriff eingeben');
-    const q = new URLSearchParams(location.search).get('q');
-    if (q) ui.triggerSearch(q);
+    if (suchwort) ui.triggerSearch(suchwort);
   };
-  js.onerror = () => {
-    if (ziel) ziel.textContent = 'Die Suche ist erst nach dem Bauen der Seite verfügbar (npm run build).';
-  };
+  // Auch beim Entwickeln mit „npm run dev“: Die Suche gibt es erst nach „npm run build“.
+  js.onerror = fehlerZeigen;
   document.head.append(js);
 </script>

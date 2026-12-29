@@ -177,17 +177,12 @@ const wo = abschnittTitel ? `im Bereich ${abschnittTitel}` : `im Thema ${thema.t
 <script is:inline type="application/json" id="glossar-daten" set:html={JSON.stringify(glossar).replace(/</g, '\\u003c')} />
 
 <script>
+  import { erledigteLesen, erledigteSpeichern } from '../../speicher';
+
   const knopf = document.querySelector<HTMLButtonElement>('[data-geschafft]');
   const meldung = document.querySelector('.geschafft-meldung');
   const id = knopf?.dataset.geschafft ?? '';
 
-  function lesen(): string[] {
-    try {
-      return JSON.parse(localStorage.getItem('dh-erledigt') ?? '[]');
-    } catch {
-      return [];
-    }
-  }
   function zeigen(erledigt: boolean) {
     if (!knopf) return;
     knopf.setAttribute('aria-pressed', String(erledigt));
@@ -195,16 +190,16 @@ const wo = abschnittTitel ? `im Bereich ${abschnittTitel}` : `im Thema ${thema.t
     if (text) text.textContent = erledigt ? 'Geschafft! (abgehakt)' : 'Geschafft!';
   }
 
-  zeigen(lesen().includes(id));
+  let abgehakt = erledigteLesen().includes(id);
+  zeigen(abgehakt);
   knopf?.addEventListener('click', () => {
-    let liste = lesen();
-    const jetztErledigt = !liste.includes(id);
-    liste = jetztErledigt ? [...liste, id] : liste.filter((x) => x !== id);
-    try {
-      localStorage.setItem('dh-erledigt', JSON.stringify(liste));
-    } catch {}
-    zeigen(jetztErledigt);
-    if (meldung) meldung.textContent = jetztErledigt ? 'Sehr gut! Die Anleitung ist abgehakt.' : 'Das Häkchen ist wieder entfernt.';
+    abgehakt = !abgehakt;
+    const andere = erledigteLesen().filter((x) => x !== id);
+    const gespeichert = erledigteSpeichern(abgehakt ? [...andere, id] : andere);
+    zeigen(abgehakt);
+    if (!meldung) return;
+    meldung.textContent = abgehakt ? 'Sehr gut! Die Anleitung ist abgehakt.' : 'Das Häkchen ist wieder entfernt.';
+    if (!gespeichert) meldung.textContent += ' Ihr Browser kann sich das aber nicht merken. Beim nächsten Besuch ist es wieder wie vorher.';
   });
 
   // Outlook-Umschalter: Es bleibt immer nur die gewählte Version sichtbar. Die Wahl merkt sich der Browser.
@@ -297,17 +292,19 @@ const wo = abschnittTitel ? `im Bereich ${abschnittTitel}` : `im Thema ${thema.t
       }
     }
 
-    function anzeigen(an: boolean, text: string) {
+    function anzeigen(an: boolean, text: string, fehler = false) {
       laeuft = an;
       vKnopf.setAttribute('aria-pressed', String(an));
       if (vMeldung) vMeldung.textContent = text;
+      // Normale Meldungen hören nur Bildschirmleser. Einen Fehler sollen alle sehen.
+      vMeldung?.classList.toggle('nur-vorlesen', !fehler);
     }
 
-    function beenden(text = 'Vorlesen beendet.') {
+    function beenden(text = 'Vorlesen beendet.', fehler = false) {
       laeuft = false;
       sprache!.cancel();
       markieren(null);
-      anzeigen(false, text);
+      anzeigen(false, text, fehler);
     }
 
     function deutscheStimme() {
@@ -334,7 +331,7 @@ const wo = abschnittTitel ? `im Bereich ${abschnittTitel}` : `im Thema ${thema.t
         satz.onstart = () => markieren(el);
         satz.onend = naechster;
         satz.onerror = (e) => {
-          if (e.error !== 'interrupted' && e.error !== 'canceled') beenden('Das Vorlesen hat leider nicht geklappt.');
+          if (e.error !== 'interrupted' && e.error !== 'canceled') beenden('Das Vorlesen hat leider nicht geklappt. Versuchen Sie es noch einmal.', true);
         };
         sprache!.speak(satz);
       };

@@ -958,8 +958,13 @@ html[data-schrift] .kacheln {
   background: #ffe48a;
   color: inherit;
 }
-.suche-ohne-js {
+.suche .pagefind-ui__message {
+  overflow-wrap: anywhere;
+}
+.suche-ohne-js,
+.suche-meldung {
   max-width: var(--inhalt-breite);
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Fuß ---------- */
@@ -983,6 +988,12 @@ html[data-schrift] .kacheln {
   main {
     hyphens: auto;
     overflow-wrap: break-word;
+  }
+  /* In den Schritt-Karten müssen auch lange Formeln und Adressen umbrechen, sonst wird die Seite zu breit. */
+  .inhalt li,
+  .inhalt p,
+  .weiter__text {
+    overflow-wrap: anywhere;
   }
   h1 {
     font-size: 1.6rem;
