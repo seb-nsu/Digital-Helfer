@@ -25,6 +25,10 @@ suchwoerter: [kein Internet, Internet geht nicht, WLAN weg, WLAN geht nicht, Rou
 
 </div>
 
+## Jetzt Sie!
+
+Schauen Sie sich Ihren Router an, solange das Internet geht. Merken Sie sich, welche Lämpchen leuchten. Dann sehen Sie bei einer Störung gleich den Unterschied.
+
 ## Hat nicht geklappt?
 
 - **Am Router leuchtet ein Lämpchen rot:** Dann gibt es vermutlich eine Störung beim Anbieter. Warten Sie eine Stunde oder rufen Sie den Anbieter an.

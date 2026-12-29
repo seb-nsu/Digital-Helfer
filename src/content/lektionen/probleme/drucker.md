@@ -20,6 +20,10 @@ suchwoerter: [Drucker, druckt nicht, Drucker geht nicht, Papierstau, Tinte leer,
 
 > **Gut zu wissen:** Steht bei **Drucker** „Microsoft Print to PDF“? Dann druckt Windows in eine Datei statt auf Papier. Wählen Sie den Namen Ihres echten Druckers.
 
+## Jetzt Sie!
+
+Schauen Sie jetzt nach, wo an Ihrem Drucker der Ein-Schalter und das Papierfach sind. Dann finden Sie beides beim nächsten Mal sofort.
+
 ## Hat nicht geklappt?
 
 - **Der Drucker ist ein WLAN-Drucker:** Prüfen Sie, ob das [WLAN](../../glossar/#wlan) funktioniert. Siehe [„Ich habe kein Internet“](../kein-internet/).

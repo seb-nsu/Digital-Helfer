@@ -37,7 +37,7 @@ suchwoerter: [gut fragen, Fragen stellen, Prompt, Beispiele, Brief schreiben las
 2. **Nachfragen:** Fragen Sie die KI: „Woher weißt du das?“ oder „Bist du sicher?“.
 3. **Gesunder Menschenverstand:** Klingt etwas seltsam? Dann ist es vielleicht falsch.
 
-> **Gut zu wissen:** Betrüger nutzen KI auch für gefälschte Stimmen und Bilder. Mehr dazu lesen Sie in der Anleitung [„Ein Anrufer bittet um Geld. Was tun?“](../../sicherheit/schockanruf/).
+> **Gut zu wissen:** Betrüger nutzen KI auch für gefälschte Stimmen und Bilder. Mehr dazu lesen Sie in den Anleitungen [„Ein Anrufer bittet um Geld. Was tun?“](../../sicherheit/schockanruf/) und [„Ist dieses Bild echt?“](../../sicherheit/bild-echt/).
 
 ## Jetzt Sie!
 

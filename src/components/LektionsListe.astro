@@ -36,10 +36,8 @@ const { lektionen } = Astro.props;
 
 <script>
   // Erledigte Anleitungen mit Häkchen zeigen (im Browser gespeichert).
-  let erledigt: string[] = [];
-  try {
-    erledigt = JSON.parse(localStorage.getItem('dh-erledigt') ?? '[]');
-  } catch {}
+  import { erledigteLesen } from '../speicher';
+  const erledigt = erledigteLesen();
   document.querySelectorAll<HTMLAnchorElement>('[data-lektion]').forEach((a) => {
     if (erledigt.includes(a.dataset.lektion ?? '')) a.classList.add('ist-erledigt');
   });

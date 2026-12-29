@@ -34,6 +34,10 @@ suchwoerter: [zu klein, größer, Schrift größer, vergrößern, Zoom, Lupe, le
 
 Lesen Sie die Anleitung [„Wie mache ich die Schrift auf dem iPhone größer?“](../../bedienhilfen/schrift-iphone/).
 
+## Jetzt Sie!
+
+Drücken Sie jetzt <kbd>Strg</kbd> + <kbd>+</kbd>. Die Seite wird größer. Mit <kbd>Strg</kbd> + <kbd>0</kbd> (Null) ist sie wieder normal.
+
 ## Hat nicht geklappt?
 
 - **Jetzt ist alles riesig:** Drücken Sie <kbd>Strg</kbd> + <kbd>0</kbd> (Null). Dann ist die Größe wieder normal.
