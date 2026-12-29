@@ -17,6 +17,10 @@ suchwoerter: [kein Ton, Ton weg, leise, Lautsprecher, stumm, Lautstärke, nichts
 4. **Kopfhörer:** Steckt ein Kopfhörer im Computer? Dann kommt der Ton nur dort heraus. Ziehen Sie ihn heraus.
 5. **Neu starten:** Hilft nichts, starten Sie den Computer neu.
 
+## Jetzt Sie!
+
+Klicken Sie unten rechts auf das **Lautsprecher-Symbol**. Schieben Sie den Regler etwas nach links und wieder nach rechts. So wissen Sie beim nächsten Mal, wo er ist.
+
 ## Hat nicht geklappt?
 
 - **Nur eine Internetseite ist stumm:** Klicken Sie mit der **rechten** Maustaste oben auf den [Tab](../../glossar/#tab) dieser Seite. Steht dort etwas mit **Stummschaltung aufheben**? Klicken Sie darauf.

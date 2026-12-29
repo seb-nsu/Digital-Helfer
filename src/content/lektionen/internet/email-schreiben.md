@@ -15,7 +15,7 @@ suchwoerter: [E-Mail schreiben, neue E-Mail, Mail senden, verschicken, Empfänge
 
 1. Öffnen Sie Outlook. Klicken Sie oben links auf **Neue E-Mail**.
 2. <span data-outlook="klassisch">Ein neues Fenster öffnet sich.</span><span data-outlook="neu">Rechts öffnet sich ein Feld zum Schreiben.</span>
-3. **An:** Klicken Sie in das Feld **An** und tippen Sie die E-Mail-Adresse ein. Zum Beispiel: **name@beispiel.de**. Das **@** tippen Sie mit <kbd>Alt Gr</kbd> + <kbd>Q</kbd>.
+3. **An:** Klicken Sie in das Feld **An** und tippen Sie die E-Mail-Adresse ein. Zum Beispiel: **name@<!-- -->beispiel.de**. Das **@** tippen Sie mit <kbd>Alt Gr</kbd> + <kbd>Q</kbd>.
 4. **Betreff:** Klicken Sie in das Feld **Betreff**. Schreiben Sie in wenigen Worten, worum es geht. Zum Beispiel: **Fotos vom Sonntag**.
 5. **Text:** Klicken Sie in das große Feld darunter. Schreiben Sie Ihre Nachricht.
 6. Klicken Sie auf **Senden**.

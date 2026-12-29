@@ -21,6 +21,9 @@
 - id: datei
   wort: Datei
   erklaerung: Ein gespeichertes Stück Arbeit auf dem Computer, zum Beispiel ein Brief, ein Foto oder eine Liste.
+- id: deepfake
+  wort: Deepfake
+  erklaerung: Ein gefälschtes Bild, Video oder eine gefälschte Stimme, gemacht mit Künstlicher Intelligenz. Es sieht so aus oder klingt so, als hätte jemand etwas wirklich gesagt oder getan. Gesprochen „Dipfeik“.
 - id: desktop
   wort: Desktop
   erklaerung: Die Fläche, die Sie nach dem Einschalten des Computers sehen. Dort liegen Symbole für Programme und Dateien.

@@ -1,7 +1,7 @@
 ---
 titel: Wie erkenne ich Betrug bei Kleinanzeigen?
 thema: sicherheit
-nummer: 7
+nummer: 8
 dauer: 7
 darum: Bei Kleinanzeigen kaufen und verkaufen Menschen gebrauchte Sachen. Leider gibt es dort auch Betrüger. Sie wollen Ihr Geld, ohne etwas zu schicken, oder Ihre Bankdaten. So erkennen Sie die Tricks.
 brauchen:

@@ -26,6 +26,10 @@ suchwoerter: [Excel Fehler, Rauten, "#####", "#WERT!", "#NV", "#DIV/0!", "#NAME?
 2. **Ist ein Filter an?** Blaue Zeilennummern zeigen, dass Zeilen versteckt sind. Siehe [„Wie finde ich bestimmte Einträge in einer langen Liste?“](../../office/excel-filtern/).
 3. **Fehlt ein Cent?** Excel rechnet mit mehr Stellen, als es zeigt. Siehe [„Wie rechne ich mit einem festen Wert und runde auf Cent?“](../../office/excel-bezuege-runden/).
 
+## Jetzt Sie!
+
+Öffnen Sie eine leere Excel-Datei. Tippen Sie in eine Zelle **=5/0** und drücken Sie <kbd>↵ Enter</kbd>. Excel zeigt einen Fehler. Machen Sie ihn mit <kbd>Strg</kbd> + <kbd>Z</kbd> wieder rückgängig.
+
 ## Hat nicht geklappt?
 
 - **Ich weiß nicht, was ich zuletzt geändert habe:** Drücken Sie mehrmals <kbd>Strg</kbd> + <kbd>Z</kbd>, bis der Fehler weg ist.

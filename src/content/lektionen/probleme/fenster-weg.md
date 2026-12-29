@@ -24,6 +24,10 @@ suchwoerter: [Fenster weg, Programm weg, verschwunden, Word weg, versteckt, mini
 3. Windows fragt, ob Sie das Programm schließen möchten. Klicken Sie auf **Programm schließen**.
 4. Öffnen Sie das Programm danach neu. Word bietet oft an, Ihren Text wiederherzustellen. Klicken Sie dann auf die angezeigte Datei.
 
+## Jetzt Sie!
+
+Üben Sie es einmal in Ruhe: Klicken Sie oben rechts im Fenster auf den Strich ( – ). Das Fenster verschwindet. Holen Sie es über das Symbol unten in der Taskleiste wieder zurück.
+
 ## Hat nicht geklappt?
 
 - **Der ganze Bildschirm ist eingefroren:** Halten Sie den Ein-Schalter des Computers etwa 10 Sekunden gedrückt, bis er ausgeht. Schalten Sie ihn danach wieder ein.

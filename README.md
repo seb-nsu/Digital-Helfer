@@ -34,6 +34,7 @@ Die Seite habe ich für meine Eltern gebaut und nach ihren Rückmeldungen übera
 npm install
 npm run dev      # Vorschau während der Arbeit: http://localhost:4321/Digital-Helfer/
 npm run build    # fertige Seite in dist/ bauen, inklusive Suchindex
+npm test         # bauen und prüfen: Links, Lektionen, Glossar, keine persönlichen Daten
 npm run preview  # gebaute Seite ansehen (nur hier funktioniert die Suche)
 ```
 
@@ -99,6 +100,7 @@ Aufbau des Textes:
 - Bildschirmfotos legen Sie neben die Datei und binden sie mit `![Beschreibung](./bild.png)` in einen Schritt ein.
 - Links ins Glossar: `[Browser](../../glossar/#browser)`. In der Anleitung öffnet ein Klick darauf die Erklärung direkt unter dem Absatz.
   Zu einer anderen Anleitung: `[Text](../rueckgaengig/)`.
+- Beispiel-Adressen für E-Mails schreiben Sie als `name@<!-- -->beispiel.de`. Sonst macht die Seite daraus einen anklickbaren Link.
 - Jede Anleitung endet mit `## Jetzt Sie!` und, wenn sinnvoll, `## Hat nicht geklappt?`.
 
 Fachwörter für die Seite „Wörter erklärt“ stehen in `src/content/glossar.yaml`.

@@ -18,7 +18,7 @@ suchwoerter: [E-Mail echt, Phishing, Betrug, Bank E-Mail, SMS, Paket, gefälscht
 ## Fünf Warnzeichen
 
 1. **Druck und Angst:** „Ihr Konto wird in 24 Stunden gesperrt!“ Echte Firmen setzen Sie nicht so unter Druck.
-2. **Seltsamer Absender:** Der Name sieht echt aus. Die E-Mail-Adresse dahinter aber nicht, zum Beispiel **service@sparkasse-sicher-24.com**.
+2. **Seltsamer Absender:** Der Name sieht echt aus. Die E-Mail-Adresse dahinter aber nicht, zum Beispiel **service@<!-- -->sparkasse-sicher-24.com**.
 3. **Unpersönliche Anrede:** „Sehr geehrter Kunde“ statt Ihres Namens.
 4. **Ein Link oder Anhang:** Sie sollen auf einen [Link](../../glossar/#link) klicken oder einen [Anhang](../../glossar/#anhang) öffnen. Dort sollen Sie sich anmelden oder Daten eingeben.
 5. **Paket-SMS:** „Ihr Paket wartet. Bitte Zollgebühr zahlen.“ Solche SMS sind fast immer Betrug.

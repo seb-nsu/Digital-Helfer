@@ -1,7 +1,7 @@
 ---
 titel: Ist dieser Online-Shop echt?
 thema: sicherheit
-nummer: 6
+nummer: 7
 dauer: 7
 darum: Betrüger bauen Online-Shops, die echt aussehen. Sie locken mit sehr günstigen Preisen. Wer dort bezahlt, bekommt nie etwas. So erkennen Sie solche Fake-Shops.
 brauchen:

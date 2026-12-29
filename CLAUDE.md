@@ -6,7 +6,8 @@ Videoanrufe, Sicherheit, KI). Astro als statische Seite, Suche mit Pagefind, Ver
 ## Befehle
 
 - Entwickeln: `npm ci`, dann `npm run dev`
-- Prüfen: `npm run build` (baut die Seite und den Suchindex; es gibt noch keine Tests)
+- Bauen: `npm run build` (Seite und Suchindex)
+- Prüfen: `npm test` (baut die Seite, dann Links, Lektionen, Glossar und persönliche Daten)
 
 ## Aufbau
 
