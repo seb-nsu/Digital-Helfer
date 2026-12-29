@@ -1,0 +1,36 @@
+# Sucht mit Gitleaks nach Passwörtern und Schlüsseln, über die ganze Historie.
+# Bei einem Fund stehen nur Datei und Commit im Protokoll, nie der Wert.
+name: Geheimnisse suchen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0 # ganze Historie
+          persist-credentials: false
+      - name: Gitleaks laden und Prüfsumme vergleichen
+        env:
+          # Beim Aktualisieren beide Werte ändern. Dependabot kennt diese Stelle nicht.
+          VERSION: 8.30.1
+          PRUEFSUMME: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          mkdir -p "$RUNNER_TEMP/gitleaks"
+          cd "$RUNNER_TEMP/gitleaks"
+          curl -sSfL --retry 3 -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "${PRUEFSUMME}  gitleaks.tar.gz" | sha256sum --check --strict
+          tar -xzf gitleaks.tar.gz gitleaks
+      - name: Historie durchsuchen
+        run: bash scripts/geheimnisse-suchen.sh "$RUNNER_TEMP/gitleaks/gitleaks"

@@ -1,0 +1,25 @@
+# Hält GitHub Actions und npm-Pakete aktuell.
+# Einmal im Monat und gebündelt: höchstens ein Pull Request je Bereich.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+      actions-sicherheit:
+        applies-to: security-updates
+        patterns: ['*']
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      pakete:
+        patterns: ['*']
+      pakete-sicherheit:
+        applies-to: security-updates
+        patterns: ['*']
