@@ -123,6 +123,15 @@ Einmalig einschalten: im Repository unter **Settings → Pages** bei **Source** 
 
 Lokal lässt sich der Basis-Pfad beim Bauen mit `BASE_PATH` ändern, die Domain mit `SITE_URL`.
 
+## Grundschutz im Repository
+
+- **GitHub Actions** sind auf einen festen Commit gesetzt. Die Version steht als Kommentar dahinter.
+- **Dependabot** schlägt einmal im Monat gebündelte Aktualisierungen vor (`.github/dependabot.yml`).
+- **Gitleaks** sucht bei jedem Pull Request in der ganzen Historie nach Passwörtern und Schlüsseln
+  (`.github/workflows/geheimnisse.yml`). Bei einem Fund nennt das Protokoll nur Datei und Commit. Dann den Schlüssel
+  dort austauschen, wo er gilt. Die Historie bleibt, wie sie ist.
+- Die Version von Gitleaks und ihre Prüfsumme aktualisieren Sie von Hand, Dependabot kennt diese Stelle nicht.
+
 ## Lizenz
 
 [MIT](LICENSE)
